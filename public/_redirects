@@ -1,0 +1,37 @@
+# ───────────────────────────────────────────────────────────────
+# 301 redirects: old Wix URLs → new clean anchors (preserve SEO)
+# Format: /old   /new   301        (Cloudflare Pages)
+# ───────────────────────────────────────────────────────────────
+
+# --- Spanish (default, no prefix) ---
+/copia-de-nuestros-barcos        /#flota       301
+/copia-de-nuestros-barcos-1      /#flota       301
+/copia-de-barcos-con-licencia    /#flota       301
+/book-online                     /#contacto    301
+# /playas and /contacto keep the same path → handled as anchors below
+/playas                          /#playas      301
+/contacto                        /#contacto    301
+
+# --- English ---
+/en/copia-de-nuestros-barcos     /en#flota     301
+/en/copia-de-nuestros-barcos-1   /en#flota     301
+/en/copia-de-barcos-con-licencia /en#flota     301
+/en/book-online                  /en#contacto  301
+/en/playas                       /en#playas    301
+/en/contacto                     /en#contacto  301
+
+# --- German (Wix served both /de and /de_de variants) ---
+/de/copia-de-nuestros-barcos     /de#flota     301
+/de/copia-de-nuestros-barcos-1   /de#flota     301
+/de/copia-de-barcos-con-licencia /de#flota     301
+/de/book-online                  /de#contacto  301
+/de/playas                       /de#playas    301
+/de/contacto                     /de#contacto  301
+
+# --- Italian ---
+/it/copia-de-nuestros-barcos     /it#flota     301
+/it/copia-de-nuestros-barcos-1   /it#flota     301
+/it/copia-de-barcos-con-licencia /it#flota     301
+/it/book-online                  /it#contacto  301
+/it/playas                       /it#playas    301
+/it/contacto                     /it#contacto  301

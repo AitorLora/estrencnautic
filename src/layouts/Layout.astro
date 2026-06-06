@@ -1,0 +1,166 @@
+---
+import '../styles/global.css';
+import { LOCALES, HREFLANG, localePath, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+}
+
+const { locale, title, description } = Astro.props;
+const site = Astro.site ?? new URL('https://www.estrencnautic.com');
+
+// Canonical for the current locale + hreflang alternates for every locale.
+const canonical = new URL(localePath(locale), site).href;
+const alternates = LOCALES.map((l) => ({
+  hreflang: HREFLANG[l],
+  href: new URL(localePath(l), site).href,
+}));
+const ogImage = new URL('/assets/hero/hero.jpg', site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: 'Es Trenc Nautic',
+  image: ogImage,
+  url: site.href,
+  telephone: '+34 603 045 181',
+  email: 'info@estrencnautic.com',
+  priceRange: '€€',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: "Puerto S'Estanyol",
+    addressLocality: "S'Estanyol de Migjorn",
+    addressRegion: 'Illes Balears',
+    addressCountry: 'ES',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: 39.3486, longitude: 2.9836 },
+  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '200' },
+  sameAs: ['https://facebook.com/EsTrencNautic', 'https://instagram.com/estrencnautic'],
+};
+---
+
+<!doctype html>
+<html lang={HREFLANG[locale]}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/assets/logo.png" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(localePath('es'), site).href} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={HREFLANG[locale].replace('-', '_')} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+
+    <script>
+      // Header background on scroll
+      const hdr = document.getElementById('hdr');
+      if (hdr) {
+        window.addEventListener(
+          'scroll',
+          () => hdr.classList.toggle('scrolled', window.scrollY > 50),
+          { passive: true }
+        );
+      }
+
+      // Fleet tabs (license / no-license) with fade transition
+      let cat = 'sin';
+      document.querySelectorAll<HTMLElement>('.tab').forEach((t) => {
+        t.addEventListener('click', () => {
+          if (t.dataset.cat === cat) return;
+          cat = t.dataset.cat!;
+          document.querySelectorAll('.tab').forEach((x) => x.classList.remove('active'));
+          t.classList.add('active');
+          const boats = [...document.querySelectorAll<HTMLElement>('.boat')];
+          const toHide = boats.filter((b) => b.dataset.cat !== cat);
+          const toShow = boats.filter((b) => b.dataset.cat === cat);
+          toHide.forEach((b) => {
+            b.style.opacity = '0';
+            b.style.transform = 'translateY(16px)';
+          });
+          setTimeout(() => {
+            toHide.forEach((b) => (b.style.display = 'none'));
+            toShow.forEach((b) => {
+              b.style.opacity = '0';
+              b.style.transform = 'translateY(16px)';
+              b.style.display = '';
+            });
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() => {
+                toShow.forEach((b) => {
+                  b.style.opacity = '1';
+                  b.style.transform = 'translateY(0)';
+                });
+              })
+            );
+          }, 300);
+        });
+      });
+
+      // Scroll reveal
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('in');
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -38px 0px' }
+      );
+      document.querySelectorAll('.sr,.sr-l,.sr-r').forEach((el) => io.observe(el));
+
+      // Smooth scroll for in-page anchor links
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
+        a.addEventListener('click', (e) => {
+          const id = a.getAttribute('href');
+          if (!id || id === '#') return;
+          const target = document.querySelector(id);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // Gallery parallax
+      const gc = document.querySelectorAll<HTMLElement>('.gc');
+      window.addEventListener(
+        'scroll',
+        () => {
+          gc.forEach((c) => {
+            const r = c.getBoundingClientRect();
+            const off = (window.innerHeight / 2 - (r.top + r.height / 2)) * 0.05;
+            const img = c.querySelector('img');
+            if (img) img.style.transform = `scale(1.05) translateY(${off}px)`;
+          });
+        },
+        { passive: true }
+      );
+    </script>
+  </body>
+</html>

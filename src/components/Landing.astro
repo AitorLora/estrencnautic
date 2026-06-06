@@ -1,0 +1,395 @@
+---
+import { useTranslations, LOCALES, LOCALE_LABEL, localePath, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const WA = 'https://wa.me/34687932863';
+const TEL = '+34603045181';
+const EMAIL = 'info@estrencnautic.com';
+const MAPS = "https://maps.google.com/?q=Puerto+S%27Estanyol+Mallorca";
+
+const incList = 'Solárium · Ancla · Radio Bluetooth · Escalera · Nevera · Snorkel';
+
+const boats = [
+  {
+    cat: 'sin',
+    name: 'GECKO',
+    img: '/assets/boats/gecko.jpg',
+    model: 'Remus 450sc · Suzuki 15CV · 2021',
+    specs: ['👥 5 pax', '📏 4.5m', '⚡ 15CV'],
+    desc: t.fleet.boats.gecko,
+    inc: `${incList} · Licencia pesca`,
+    badge: t.fleet.badgeSin,
+  },
+  {
+    cat: 'sin',
+    name: 'ANCORA',
+    img: '/assets/boats/ancora.jpg',
+    model: 'Remus 450sc · Suzuki 15CV · 2023',
+    specs: ['👥 5 pax', '📏 4.5m', '⚡ 15CV'],
+    desc: t.fleet.boats.ancora,
+    inc: `${incList} · Licencia pesca`,
+    badge: t.fleet.badgeSin,
+  },
+  {
+    cat: 'con',
+    name: 'MAHY',
+    img: '/assets/boats/quicksilver.jpg',
+    model: 'Quicksilver Activ 5.55 · 115CV · 2021',
+    specs: ['👥 6 pax', '📏 5.55m', '⚡ 115CV'],
+    desc: t.fleet.boats.mahy,
+    inc: `Solárium · 4 asientos popa · Mesa proa · ${incList}`,
+    badge: t.fleet.badgeCon,
+  },
+];
+
+const beaches = [
+  { img: '/assets/beaches/es-trenc.jpg', name: 'Es Trenc', time: '5 min', desc: t.beaches.items.trenc },
+  { img: '/assets/beaches/ses-covetes.jpg', name: 'Ses Covetes', time: '20 min', desc: t.beaches.items.covetes },
+  { img: '/assets/beaches/cala-pi.jpg', name: 'Cala Pi', time: '25 min', desc: t.beaches.items.calapi },
+  { img: '/assets/beaches/sestalella.jpg', name: "S'Estalella", time: '45 min', desc: t.beaches.items.estalella },
+];
+
+const places = ["S'Estanyol", 'Es Trenc', 'Caló des Moro', 'Cala Pi', 'Ses Covetes', "S'Estalella", 'Es Carbo'];
+const home = localePath(locale);
+---
+
+<!-- NAV -->
+<header id="hdr">
+  <nav>
+    <a class="nav-logo" href={home}>
+      <img src="/assets/logo.png" alt="Es Trenc Nautic logo" />
+      <span class="nav-logo-name">Es Trenc Nautic<br /><span class="nav-logo-sub">S'Estanyol · Mallorca</span></span>
+    </a>
+    <div class="nav-center">
+      <a href="#flota">{t.nav.fleet}</a>
+      <a href="#playas">{t.nav.destinations}</a>
+      <a href="#contacto">{t.nav.book}</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-sel">
+        {LOCALES.map((l, i) => (
+          <>
+            {i > 0 && <span class="lsep">·</span>}
+            <a class={`lbtn${l === locale ? ' active' : ''}`} href={localePath(l)} hreflang={l}>{LOCALE_LABEL[l]}</a>
+          </>
+        ))}
+      </div>
+      <a href={WA} class="nav-cta" target="_blank" rel="noopener">{t.nav.cta}</a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">{t.hero.tag}</div>
+    <h1 class="hero-title">{t.hero.titleA}<br /><em>{t.hero.titleB}</em></h1>
+    <p class="hero-sub">{t.hero.sub}</p>
+    <div class="hero-acts">
+      <a href="#flota" class="btn btn-primary">{t.hero.btnBoats}</a>
+      <a href="#contacto" class="btn btn-outline">{t.hero.btnBook}</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg"><path d="M0 60L60 50C120 40 240 20 360 16.7C480 13.3 600 26.7 720 33.3C840 40 960 40 1080 35C1200 30 1320 20 1380 15L1440 10V60H0Z" fill="#F9FBFB"/></svg>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust">
+  <div class="trust-inner">
+    {t.trust.map((item, i) => (
+      <div class="ti">
+        <div class="ti-icon">
+          {i === 0 && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>}
+          {i === 1 && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>}
+          {i === 2 && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>}
+          {i === 3 && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>}
+          {i === 4 && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>}
+        </div>
+        <div class="ti-txt"><strong>{item.strong}</strong><span>{item.span}</span></div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="sec about" id="nosotros">
+  <div class="about-grid">
+    <div class="about-photos sr-l">
+      <div class="apm"><img src="/assets/hero/hero-bg.jpg" alt="Barco en aguas turquesas de Mallorca" /></div>
+      <div class="aps"><img src="/assets/boats/ancora-barco.jpeg" alt="GECKO amarrado en S'Estanyol" /></div>
+      <div class="aps"><img src="/assets/boats/moto1.jpg" alt="Disfrutando del Mediterráneo" /></div>
+    </div>
+    <div>
+      <span class="label sr">{t.about.label}</span>
+      <h2 class="heading sr d1">{t.about.headingA}<br /><em>{t.about.headingEm}</em><br />{t.about.headingB}</h2>
+      <p class="para sr d2">{t.about.para}</p>
+      <div class="feats sr d3">
+        {t.about.feats.map((f, i) => (
+          <div class="feat">
+            <div class="feat-ico">
+              {i === 0 && <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>}
+              {i === 1 && <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>}
+              {i === 2 && <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>}
+              {i === 3 && <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>}
+            </div>
+            <div class="feat-txt"><strong>{f.strong}</strong><span>{f.span}</span></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLEET -->
+<section class="fleet" id="flota">
+  <div class="fleet-hdr">
+    <span class="label sr">{t.fleet.label}</span>
+    <h2 class="heading sr d1" style="text-align:center">{t.fleet.heading}</h2>
+    <div class="fleet-tabs sr d2">
+      <button class="tab active" data-cat="sin">{t.fleet.tabSin}</button>
+      <button class="tab" data-cat="con">{t.fleet.tabCon}</button>
+    </div>
+  </div>
+  <div class="boats">
+    {boats.map((b, i) => (
+      <div class={`boat sr d${i + 1}`} data-cat={b.cat} style={b.cat === 'con' ? 'display:none' : undefined}>
+        <div class="boat-ph">
+          <img src={b.img} alt={`${b.name} — ${b.model}`} />
+          <span class={`badge${b.cat === 'con' ? ' con' : ''}`}>{b.badge}</span>
+        </div>
+        <div class="boat-body">
+          <div class="boat-name">{b.name}</div>
+          <div class="boat-model">{b.model}</div>
+          <div class="boat-specs">{b.specs.map((s) => <span>{s}</span>)}</div>
+          <p class="boat-desc">{b.desc}</p>
+          <p class="boat-inc"><strong>{t.fleet.includes}</strong> {b.inc}</p>
+          <a
+            href={`${WA}?text=${encodeURIComponent(`${t.fleet.book} ${b.name}`)}`}
+            class="boat-cta"
+            target="_blank"
+            rel="noopener"
+          >{t.fleet.book} {b.name}</a>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mband">
+  <div class="mtrack">
+    {[...places, ...places].map((p) => <span class="mitem">{p}<span class="mdot"></span></span>)}
+  </div>
+</div>
+
+<!-- BEACHES -->
+<section class="sec" id="playas" style="background:var(--white)">
+  <div style="max-width:1120px;margin:0 auto">
+    <div class="sec-center">
+      <span class="label sr">{t.beaches.label}</span>
+      <h2 class="heading sr d1">{t.beaches.heading}</h2>
+    </div>
+    <div class="beaches-grid">
+      {beaches.map((b, i) => (
+        <div class={`beach sr d${i + 1}`}>
+          <img src={b.img} alt={b.name} />
+          <div class="beach-ov"></div>
+          <div class="beach-info">
+            <span class="beach-time">{b.time}</span>
+            <div class="beach-name">{b.name}</div>
+            <div class="beach-desc">{b.desc}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- INCLUDED -->
+<section class="sec" style="background:var(--bg)">
+  <div class="sec-center" style="max-width:1120px;margin:0 auto">
+    <span class="label sr">{t.included.label}</span>
+    <h2 class="heading sr d1">{t.included.heading}</h2>
+  </div>
+  <div class="inc-grid">
+    {t.included.items.map((item, i) => (
+      <div class={`inc-card sr d${i + 1}`}>
+        <div class="inc-ico">
+          {i === 0 && <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>}
+          {i === 1 && <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>}
+          {i === 2 && <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>}
+          {i === 3 && <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>}
+        </div>
+        <div class="inc-title">{item.title}</div>
+        <div class="inc-desc">{item.desc}</div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<!-- GALLERY -->
+<div class="gallery">
+  <div class="gg">
+    <div class="gc"><img src="/assets/beaches/es-trenc.jpg" alt="Es Trenc" /><div class="gc-ov"></div></div>
+    <div class="gc"><img src="/assets/boats/barco-mahy.jpg" alt="Es Trenc Nautic en el mar" /><div class="gc-ov"></div></div>
+    <div class="gc"><img src="/assets/beaches/ses-covetes.jpg" alt="Ses Covetes" /><div class="gc-ov"></div></div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="sec" style="background:var(--white)">
+  <div style="max-width:1120px;margin:0 auto">
+    <div class="rating-hero sr">
+      <div class="rnum">4.9</div>
+      <div class="rstars">★★★★★</div>
+      <div class="rsub">{t.reviews.sub}</div>
+    </div>
+    <div class="rev-grid">
+      {t.reviews.items.map((r, i) => (
+        <div class={`rev-card sr d${i + 1}`}>
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-txt">{r.txt}</p>
+          <div class="rev-auth">
+            <div class="rev-av">{r.name.split(' ').map((w) => w[0]).join('')}</div>
+            <div><div class="rev-name">{r.name}</div><div class="rev-date">{r.date}</div></div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- CTA BOX -->
+<div class="cta-band">
+  <div class="cta-box sr">
+    <span class="label">{t.ctaBand.label}</span>
+    <h2 class="heading">{t.ctaBand.heading}</h2>
+    <p class="para">{t.ctaBand.para}</p>
+    <div class="cta-acts" style="margin-top:30px">
+      <a href={WA} class="btn btn-wa" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="#contacto" class="btn btn-blue">{t.ctaBand.btnAvail}</a>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="sec" id="contacto" style="background:var(--white)">
+  <div style="max-width:860px;margin:0 auto">
+    <div class="sec-center">
+      <span class="label sr">{t.contact.label}</span>
+      <h2 class="heading sr d1">{t.contact.heading}</h2>
+    </div>
+    <div class="contact-ch sr d2">
+      <a href={WA} class="ch" target="_blank" rel="noopener">
+        <div class="ch-ico wa-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></div>
+        <span>{t.contact.chWhatsapp}</span>
+        <span style="font-size:.68rem;color:var(--lt)">+34 687 932 863</span>
+      </a>
+      <a href={`tel:${TEL}`} class="ch">
+        <div class="ch-ico tel-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.68 9a19.79 19.79 0 01-3.07-8.67A2 2 0 012.59 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.35 6.35l1.27-.91a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+        <span>{t.contact.chPhone}</span>
+        <span style="font-size:.68rem;color:var(--lt)">+34 603 045 181</span>
+      </a>
+      <a href={`mailto:${EMAIL}`} class="ch">
+        <div class="ch-ico mail-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <span>{t.contact.chEmail}</span>
+        <span style="font-size:.68rem;color:var(--lt)">{EMAIL}</span>
+      </a>
+      <a href={MAPS} class="ch" target="_blank" rel="noopener">
+        <div class="ch-ico map-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <span>{t.contact.chMap}</span>
+        <span style="font-size:.68rem;color:var(--lt)">Puerto S'Estanyol</span>
+      </a>
+    </div>
+    <form class="cform sr d3" id="booking-form">
+      <div class="fl">
+        <label for="bf-name">{t.contact.fName}</label>
+        <input id="bf-name" name="name" class="fi" type="text" placeholder={t.contact.fNamePh} required />
+      </div>
+      <div class="fl">
+        <label for="bf-email">{t.contact.fEmail}</label>
+        <input id="bf-email" name="email" class="fi" type="email" placeholder="tu@email.com" required />
+      </div>
+      <div class="fl">
+        <label for="bf-phone">{t.contact.fPhone}</label>
+        <input id="bf-phone" name="phone" class="fi" type="tel" placeholder="+34 ..." />
+      </div>
+      <div class="fl">
+        <label for="bf-date">{t.contact.fDate}</label>
+        <input id="bf-date" name="date" class="fi" type="date" />
+      </div>
+      <div class="fl full">
+        <label for="bf-what">{t.contact.fWhat}</label>
+        <select id="bf-what" name="booking" class="fs">
+          <option value="" disabled selected>{t.contact.fWhatPh}</option>
+          <option>GECKO — {t.fleet.tabSin}</option>
+          <option>ANCORA — {t.fleet.tabSin}</option>
+          <option>MAHY — {t.fleet.tabCon}</option>
+          <option>{t.contact.fGeneral}</option>
+        </select>
+      </div>
+      <div class="fl full">
+        <label for="bf-msg">{t.contact.fMessage}</label>
+        <textarea id="bf-msg" name="message" class="ft" placeholder={t.contact.fMessagePh}></textarea>
+      </div>
+      <button class="sbtn" type="submit">{t.contact.submit}</button>
+      <p class="form-status" id="bf-status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <img src="/assets/logo.png" alt="Es Trenc Nautic" style="width:46px;height:46px;object-fit:contain" />
+      <div class="fbname">Es Trenc Nautic</div>
+      <p class="fbsub">{t.footer.tagline}</p>
+      <div class="fsoc">
+        <a href="https://facebook.com/EsTrencNautic" aria-label="Facebook" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="https://instagram.com/estrencnautic" aria-label="Instagram" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="fcol">
+      <p class="fcol-t">{t.footer.colFleet}</p>
+      <a href="#flota">GECKO — {t.fleet.tabSin}</a>
+      <a href="#flota">ANCORA — {t.fleet.tabSin}</a>
+      <a href="#flota">MAHY — {t.fleet.tabCon}</a>
+      <a href="#contacto">{t.footer.onlineBooking}</a>
+    </div>
+    <div class="fcol">
+      <p class="fcol-t">{t.footer.colDest}</p>
+      <a href="#playas">Es Trenc</a>
+      <a href="#playas">Caló des Moro</a>
+      <a href="#playas">Cala Pi</a>
+      <a href="#playas">Ses Covetes</a>
+      <a href="#playas">S'Estalella</a>
+    </div>
+    <div class="fcol">
+      <p class="fcol-t">{t.footer.colContact}</p>
+      <a href={WA} target="_blank" rel="noopener">WhatsApp</a>
+      <a href={`tel:${TEL}`}>+34 603 045 181</a>
+      <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      <a href={MAPS} target="_blank" rel="noopener">Puerto S'Estanyol</a>
+    </div>
+  </div>
+  <div class="fbar">
+    <span>© {new Date().getFullYear()} Es Trenc Nautic · S'Estanyol, Mallorca</span>
+    <span>Puerto S'Estanyol · Mallorca</span>
+  </div>
+</footer>

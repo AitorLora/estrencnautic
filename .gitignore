@@ -1,0 +1,13 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# editor / os
+.DS_Store
+*.log
+
+# large local-only demo videos (don't ship / don't commit)
+*.mp4
