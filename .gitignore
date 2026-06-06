@@ -11,3 +11,6 @@ node_modules/
 
 # large local-only demo videos (don't ship / don't commit)
 *.mp4
+
+# agent / local working notes (not for the public repo)
+CLAUDE.md
