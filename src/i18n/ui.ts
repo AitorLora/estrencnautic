@@ -26,7 +26,7 @@ export function localePath(locale: Locale, path = ''): string {
 export const ui = {
   es: {
     meta: {
-      title: "Es Trenc Nautic — Alquiler de Barcos · S'Estanyol · Mallorca",
+      title: "Alquiler de Barcos Mallorca | Es Trenc Nautic · S'Estanyol",
       description:
         "Alquiler de barcos sin licencia en S'Estanyol, Mallorca. Descubre Es Trenc, Cala Pi y las calas más bonitas del sur de Mallorca.",
     },
